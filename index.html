@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>O que é Realidade Virtual (VR) — Demo Interativa</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#7c3aed; --muted:#9aa4b2; --glass: rgba(255,255,255,0.04);
+      --radius:16px; --gap:18px; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071028 0%, var(--bg) 100%);color:#e6eef8;line-height:1.45}
+    .wrap{max-width:1100px;margin:36px auto;padding:24px}
+
+    header{display:flex;gap:18px;align-items:center}
+    .logo{width:76px;height:76px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#3b82f6);display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .logo span{font-size:20px}
+    h1{margin:0;font-size:28px}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:1.1fr 420px;gap:22px;margin-top:22px}
+
+    /* card */
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));padding:18px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .section-title{display:flex;align-items:center;gap:12px}
+    .kicker{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+    /* info list */
+    .info-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+    .info{background:var(--glass);padding:12px;border-radius:12px}
+    .info h3{margin:0 0 6px;font-size:16px}
+    .info p{margin:0;font-size:13px;color:var(--muted)}
+
+    /* interactive headset */
+    .headset-demo{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .vr-window{width:100%;height:220px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 30% 30%, rgba(124,58,237,0.12), transparent 10%), linear-gradient(180deg,#081226,#071126);display:flex;align-items:center;justify-content:center;position:relative}
+    .vr-window .mask{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-around;padding:28px}
+    .lens{width:38%;height:68%;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,0.03), rgba(255,255,255,0.01));backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;flex-direction:column}
+    .lens small{color:var(--muted);font-size:12px}
+    .btn-row{display:flex;gap:10px}
+    button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;color:inherit;cursor:pointer}
+    .accent{border-color:rgba(124,58,237,0.8);box-shadow:0 6px 18px rgba(124,58,237,0.12)}
+
+    /* accordion */
+    .accordion{margin-top:12px}
+    .acc-item{border-radius:10px;background:rgba(255,255,255,0.02);margin-bottom:8px;padding:10px}
+    .acc-item button{width:100%;text-align:left;font-weight:600}
+    .acc-body{max-height:0;overflow:hidden;transition:max-height .32s ease;padding:0 4px}
+    .acc-body.open{max-height:260px;padding:8px 4px}
+
+    /* right column */
+    .right .list{display:flex;flex-direction:column;gap:10px}
+    .spec{display:flex;justify-content:space-between;align-items:center;padding:10px;background:rgba(255,255,255,0.02);border-radius:10px}
+    .badge{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;font-size:13px}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:980px){.grid{grid-template-columns:1fr}.vr-window{height:200px}.right{order:2}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo"><span>VR</span></div>
+      <div>
+        <h1>O que é Realidade Virtual — explicação prática</h1>
+        <p class="lead">Um guia visual e interativo que mostra como os óculos de VR funcionam e por que eles nos transportam para outros mundos.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="card">
+        <div class="section-title">
+          <div class="kicker">Introdução</div>
+        </div>
+        <h2 style="margin-top:6px">Realidade Virtual (VR) — definição simples</h2>
+        <p style="color:var(--muted)">Realidade Virtual é uma tecnologia que cria ambientes simulados gerados por computador com os quais você pode interagir de forma imersiva usando óculos (headsets) e controladores. O objetivo é enganar os sentidos — principalmente visão e audição — para que o cérebro aceite o ambiente digital como real.</p>
+
+        <div class="info-cards">
+          <div class="info">
+            <h3>Componentes principais</h3>
+            <p>Displays, lentes, sensores de posição, processador e controladores.</p>
+          </div>
+          <div class="info">
+            <h3>Quando usamos</h3>
+            <p>Jogos, simulação de treinamento, educação, design e experiências sociais.</p>
+          </div>
+          <div class="info">
+            <h3>Imersão</h3>
+            <p>A latência baixa, alta taxa de atualização e rastreamento preciso aumentam a sensação de presença.</p>
+          </div>
+          <div class="info">
+            <h3>Diferença para AR</h3>
+            <p>VR substitui totalmente o mundo real; AR sobrepõe elementos digitais sobre o mundo real.</p>
+          </div>
+        </div>
+
+        <section style="margin-top:18px" aria-labelledby="demo-title">
+          <div class="section-title">
+            <div class="kicker">Demo Interativa</div>
+          </div>
+          <h3 id="demo-title" style="margin:6px 0">Simulador de Óculos VR</h3>
+          <div class="headset-demo">
+            <div class="vr-window" id="vrWindow" role="img" aria-label="Simulação de visão em óculos VR">
+              <div class="mask" id="mask">
+                <div class="lens" id="leftLens"><small>Visão esquerda</small></div>
+                <div class="lens" id="rightLens"><small>Visão direita</small></div>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button id="enterBtn" class="accent">Entrar no modo VR</button>
+              <button id="toggleScan">Mostrar sensores</button>
+              <button id="resetBtn">Redefinir</button>
+            </div>
+
+            <div class="accordion" id="accordion">
+              <div class="acc-item">
+                <button data-target="t1">Como os óculos reproduzem imagens (displays e lentes)</button>
+                <div class="acc-body" id="t1">
+                  <p style="margin:6px 0;color:var(--muted)">Cada olho recebe um display (ou uma metade de um display) mostrando ângulos ligeiramente diferentes — isso cria estereoscopia (profundidade). As lentes ajustam a imagem para que o olho veja nitidez próxima, e o sistema corrige distorções.</p>
+                </div>
+              </div>
+
+              <div class="acc-item">
+                <button data-target="t2">Rastreamento de posição e rotação</button>
+                <div class="acc-body" id="t2">
+                  <p style="margin:6px 0;color:var(--muted)">Sensores (giroscópio, acelerômetro, câmeras externas ou sensores dentro do headset) detectam os movimentos da cabeça em tempo real. Esses dados são usados para atualizar a cena e manter a latência baixa.</p>
+                </div>
+              </div>
+
+              <div class="acc-item">
+                <button data-target="t3">Controladores e interação</button>
+                <div class="acc-body" id="t3">
+                  <p style="margin:6px 0;color:var(--muted)">Controladores rastreados permitem interagir com objetos virtuais. Alguns sistemas também usam rastreamento de mãos e voz.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <footer>
+          <small>Este sistema é uma demonstração educativa — ideal para aulas ou apresentação em feiras.</small>
+        </footer>
+      </main>
+
+      <aside class="card right">
+        <div class="section-title"><div class="kicker">Partes do headset</div></div>
+        <div class="list" style="margin-top:12px">
+          <div class="spec"><div>Display</div><div class="badge">OLED / LCD</div></div>
+          <div class="spec"><div>Lentes</div><div class="badge">Ajustáveis</div></div>
+          <div class="spec"><div>Sensores</div><div class="badge">IMU + câmeras</div></div>
+          <div class="spec"><div>Rastreamento</div><div class="badge">Inside-out / Outside-in</div></div>
+          <div class="spec"><div>Conectividade</div><div class="badge">Cabo / Wireless</div></div>
+        </div>
+
+        <div style="margin-top:14px">
+          <h3 style="margin:0 0 8px">Configurações rápidas</h3>
+          <label style="display:block;font-size:13px;color:var(--muted)">Taxa de atualização</label>
+          <select id="refreshSel" style="width:100%;padding:8px;border-radius:8px;margin-top:6px;background:transparent;color:inherit;border:1px solid rgba(255,255,255,0.04)">
+            <option>60 Hz</option>
+            <option selected>90 Hz</option>
+            <option>120 Hz</option>
+            <option>144 Hz</option>
+          </select>
+
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button id="explainBtn">Mostrar resumo</button>
+            <button id="downloadBtn">Exportar texto</button>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Accordion
+    document.querySelectorAll('.acc-item button').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const id = btn.dataset.target; const body = document.getElementById(id);
+        const open = body.classList.toggle('open');
+        if(open){ body.style.maxHeight = body.scrollHeight + 'px'; } else { body.style.maxHeight = 0; }
+      });
+    });
+
+    // Demo interactions
+    const vrWindow = document.getElementById('vrWindow');
+    const leftLens = document.getElementById('leftLens');
+    const rightLens = document.getElementById('rightLens');
+    const mask = document.getElementById('mask');
+
+    document.getElementById('enterBtn').addEventListener('click',()=>{
+      // simulate entering VR: add parallax animation and curved horizon
+      vrWindow.animate([{transform:'scale(1)'},{transform:'scale(1.02)'}],{duration:600,fill:'forwards'});
+      leftLens.innerHTML = '<strong style="font-size:13px">Cena: Praia 3D</strong><small style="margin-top:6px;display:block;color:var(--muted)">Pressione "Redefinir" para sair</small>';
+      rightLens.innerHTML = leftLens.innerHTML;
+      vrWindow.style.boxShadow = '0 20px 40px rgba(2,6,23,0.6)';
+    });
+
+    document.getElementById('resetBtn').addEventListener('click',()=>{
+      leftLens.innerHTML = '<small>Visão esquerda</small>';
+      rightLens.innerHTML = '<small>Visão direita</small>';
+      vrWindow.style.transform = '';
+      vrWindow.style.boxShadow = '';
+    });
+
+    document.getElementById('toggleScan').addEventListener('click',()=>{
+      // show sensors overlay dots
+      if(mask.querySelector('.dot')){mask.querySelectorAll('.dot').forEach(d=>d.remove()); return}
+      for(let i=0;i<6;i++){const d=document.createElement('div');d.className='dot';d.style.width='12px';d.style.height='12px';d.style.borderRadius='50%';d.style.background='rgba(124,58,237,0.9)';d.style.boxShadow='0 6px 16px rgba(124,58,237,0.18)';d.style.position='absolute';d.style.left=(10+Math.random()*80)+'%';d.style.top=(10+Math.random()*70)+'%';mask.appendChild(d)}
+    });
+
+    // explain btn: alert resumo
+    document.getElementById('explainBtn').addEventListener('click',()=>{
+      const refresh = document.getElementById('refreshSel').value;
+      alert('Resumo:\n- VR cria ambientes simulados mostrando imagens diferentes para cada olho.\n- Principais partes: display, lentes, sensores, controladores.\n- Rastreamento e baixa latência são essenciais.\n- Taxa selecionada: '+refresh);
+    });
+
+    // export text: create and download a txt file
+    document.getElementById('downloadBtn').addEventListener('click',()=>{
+      const text = `O que é VR?\n\nRealidade Virtual (VR) cria ambientes digitais imersivos. Componentes: display, lentes, sensores, rastreamento, controladores.\n\nUse este resumo em aulas ou apresentações.`;
+      const blob = new Blob([text],{type:'text/plain;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'resumo-vr.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // small accessibility: keyboard support for accordion
+    document.querySelectorAll('.acc-item button').forEach(b=>{b.addEventListener('keydown',(e)=>{if(e.key==='Enter' || e.key===' '){e.preventDefault(); b.click()}})});
+  </script>
+</body>
+</html>
